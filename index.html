@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#000000">
+  <link rel="manifest" href="manifest.json">
+  <link rel="shortcut icon" href="/assets/icons/musique1.png" type="image/x-icon">
+  <link rel="apple-touch-icon" href="assets/icons/musique1.png">
+  <title>Wave – Music</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="wow-effects.css">
+</head>
+<body>
+  <!-- Fond dynamique flouté reprenant la pochette (effet immersif) -->
+  <div id="background-blur" class="background-blur" aria-hidden="true"></div>
+
+  <!-- Conteneur principal now-playing -->
+  <main class="now-playing">
+    <!-- Indicateur de progression circulaire (autour de la pochette) -->
+    <div class="cover-wrapper">
+      <div class="cover-container">
+        <img id="cover-img" class="cover-art" src="" alt="Pochette de l'album">
+      </div>
+    </div>
+
+    <div class="track-meta">
+      <h1 id="track-title" class="track-title">Titre</h1>
+      <p id="track-artist" class="track-artist">Artiste</p>
+      <!-- Petit indicateur de type de fichier / qualité (ex:  ) -->
+      <span id="track-quality" class="track-quality" aria-label="Qualité audio"> </span>
+    </div>
+
+    <!-- Barre de progression interactive -->
+    <div class="progress-section">
+      <span id="current-time" class="time-label" role="timer" aria-live="off">0:00</span>
+      <input type="range" id="progress-bar" class="progress-bar" min="0" max="100" value="0" step="0.1"
+             aria-label="Progression de la lecture" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <span id="duration-time" class="time-label">0:00</span>
+    </div>
+
+    <!-- Contrôles principaux (icônes SVG au lieu d’emojis) -->
+    <div class="main-controls">
+      <button id="shuffle-btn" class="control-btn secondary" aria-label="Lecture aléatoire" aria-pressed="false">
+        <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="16 3 21 3 21 8"/>
+          <line x1="4" y1="20" x2="21" y2="3"/>
+          <polyline points="21 16 21 21 16 21"/>
+          <line x1="15" y1="15" x2="21" y2="21"/>
+          <line x1="4" y1="4" x2="9" y2="9"/>
+        </svg>
+      </button>
+      <button id="prev-btn" class="control-btn primary" aria-label="Morceau précédent">
+        <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+        </svg>
+      </button>
+      <button id="play-btn" class="control-btn primary large" aria-label="Lecture / Pause">
+        <svg class="play-icon" width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M8 5v14l11-7z"/>
+        </svg>
+        <svg class="pause-icon hidden" width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="6" y="4" width="4" height="16" rx="1"/>
+          <rect x="14" y="4" width="4" height="16" rx="1"/>
+        </svg>
+      </button>
+      <button id="next-btn" class="control-btn primary" aria-label="Morceau suivant">
+        <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6z"/>
+        </svg>
+      </button>
+      <button id="repeat-btn" class="control-btn secondary" aria-label="Mode répétition" aria-pressed="false">
+        <!-- Repeat all -->
+        <svg class="repeat-all-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="17 2 21 6 17 10"/>
+          <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+          <polyline points="7 22 3 18 7 14"/>
+          <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+        </svg>
+        <!-- Repeat one -->
+        <svg class="repeat-one-icon hidden" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="17 2 21 6 17 10"/>
+          <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+          <polyline points="7 22 3 18 7 14"/>
+          <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+          <text x="9" y="16" font-size="8" font-weight="bold" text-anchor="middle" fill="currentColor">1</text>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Volume en bas -->
+    <div class="volume-section">
+      <span class="volume-icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+        </svg>
+      </span>
+      <input type="range" id="volume-slider" class="volume-slider" min="0" max="1" step="0.02" value="0.8"
+             aria-label="Volume sonore" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0.8">
+    </div>
+    <!-- Bouton d’ajout aux favoris (optionnel, conserve la philosophie Spotify) -->
+    
+  </main>
+
+  <!-- Liste de lecture (masquée par défaut, swipe ou bouton) -->
+  <div id="playlist-panel" class="playlist-panel" role="dialog" aria-modal="false" aria-label="File d’attente">
+    <div class="panel-header">
+      <h2>File d’attente</h2>
+      <button id="close-playlist" class="close-btn" aria-label="Fermer la file d’attente">&times;</button>
+    </div>
+    <div class="search-container">
+      <input
+        type="text"
+        id="search-input"
+        class="search-bar"
+        placeholder="Rechercher dans la file d’attente"
+        aria-label="Rechercher un titre ou artiste"
+      >
+    </div>
+    <ul id="playlist-list" class="playlist-list" role="list"></ul>
+  </div>
+
+  <!-- Bouton pour ouvrir la file d’attente -->
+  <button id="queue-btn" class="queue-floating" aria-label="Ouvrir la file d’attente">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M15 6H3v2h12V6zm0 4H3v2h12v-2zm-3 4H3v2h9v-2zm4-4v8l7-4-7-4z"/>
+    </svg>
+  </button>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "RapRue App",
+  "short_name": "Music",
+  "description": "Lecteur audio hors ligne",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "icons": [
+    {
+      "src": "assets/icons/musique1.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icons/musique1.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
